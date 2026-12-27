@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Roleta Dos Personagens</title>
+<meta name="description" content="Crie personagens girando roletas: espécie, força, poderes, arma e mais. Com Sandbox e modo live do TikTok.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6d0a1c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>@font-face{font-family:Bungee;font-weight:400;font-display:swap;src:url(bungee-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Bungee;font-weight:400;font-display:swap;src:url(bungee-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}</style>
+<style>
+:root{color-scheme:light;--red:#b3172f;--deep:#6d0a1c;--ink:#2a0a12;--paper:#fff5e4;--sun:#ffcf33;--teal:#0f9484}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;background:repeating-linear-gradient(90deg,#8f1024 0,#b3172f 26px,#c9203b 40px,#b3172f 54px,#8f1024 80px)}
+h1,h2{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;color:var(--ink);background:var(--paper)}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.big{width:100%;min-height:58px;font-size:20px;font-weight:800;background:var(--sun);box-shadow:0 5px 0 #c4860a}
+.big:active{box-shadow:0 2px 0 #c4860a}
+.quiet{background:#0000;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--deep);border-bottom:5px solid var(--sun)}
+header h1{font-size:clamp(18px,5vw,32px)}
+header div{display:flex;gap:8px;flex:none}
+header button{padding:8px 12px;font-size:15px}#snd{display:grid;place-items:center}
+@media(max-width:520px){header:has(#home:not([hidden])) h1{display:none}header:has(#home:not([hidden])) div{width:100%}#home{order:-1;margin-right:auto}}
+main{max-width:1080px;margin:auto;padding:16px 16px 48px}
+#game{display:grid;gap:14px;justify-items:center}
+#cv{display:block;width:min(100%,54vh,560px);aspect-ratio:1;cursor:pointer;touch-action:manipulation}
+#panel{width:100%;max-width:460px;display:grid;gap:12px}
+#panel label{font-weight:700}
+#name{width:100%;min-height:56px;margin-top:6px;padding:8px 16px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700}
+#name::placeholder{color:#8a6068;font-weight:500}
+#sp{display:grid;gap:12px}
+#sp h2{font-size:clamp(22px,6vw,34px)}
+#out{background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:76px;display:grid;align-content:center;text-align:center}
+#out b{font-size:21px;line-height:1.2;font-weight:800}#out span{font-size:14px}
+#out.win{background:var(--sun)}
+.auto{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.auto input{width:24px;height:24px;accent-color:var(--sun)}
+#got{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+#got li{background:#5b0817d9;border-radius:8px;padding:4px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#who{margin:0;font-weight:700;font-size:18px;overflow-wrap:anywhere}#who:empty{display:none}#who i{font-style:normal;background:var(--teal);border-radius:8px;padding:2px 9px;margin-left:8px;font-size:15px;white-space:nowrap}
+#wt{display:grid;gap:12px}#wt h2{font-size:clamp(22px,6vw,34px)}#wt p{margin:0}
+#wru{display:grid;gap:6px;margin:0;padding:0;list-style:none}#wru li{background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;line-height:1.3}#wru b{font-weight:800}
+#fila,#wtp{background:#5b0817d9;border-radius:12px;padding:10px 14px}#fila ol,#wtp ol{margin:4px 0 0;padding-left:22px}#fila li,#wtp li{overflow-wrap:anywhere}
+@media(min-width:820px){#game{grid-template-columns:1.15fr 1fr;align-items:center;min-height:76vh}#cv{width:min(100%,74vh,600px)}}
+</style>
+<header><h1>Roleta Dos Personagens</h1><div><button id="snd" class="quiet" aria-pressed="true" aria-label="Som"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="currentColor"/><path id="wav" d="M18 8q3 4 0 8"/></svg></button><button id="home" class="quiet">Início</button><button id="nav">Salvos</button></div></header>
+<main>
+<section id="game">
+<canvas id="cv" width="1000" height="1000" role="img" aria-label="Roleta"></canvas>
+<div id="panel">
+<form id="st" style="display:grid;gap:14px"><label for="name">Nome do personagem<input id="name" maxlength="30" autocomplete="off" placeholder="Escreva aqui"></label><button class="big">Começar</button><div class="two"><button type="button" id="mSand">Modo Sandbox</button><button type="button" id="mLive">Live do TikTok</button></div></form>
+<div id="sp" hidden><div><p id="who"></p><h2 id="ttl"></h2></div><div id="out" aria-live="off"><b></b><span></span></div><button id="go" class="big">Girar</button><label class="auto" for="auto"><input type="checkbox" id="auto">Girar tudo sozinho</label><ul id="got"></ul></div>
+<div id="wt" hidden><h2>Mande presente e entre na roleta</h2><p id="wst" role="status"></p><ul id="wru"></ul><div id="wtp" hidden><b>Mais fortes da live</b><ol></ol></div><div class="two"><button id="pau">Pausar</button><button id="pnl">Painel da live</button></div></div><div id="fila" hidden><b>Próximos da fila</b><ol></ol></div>
+</div></section>
+<style>
+#sheet{max-width:760px;margin:auto}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden}
+.top{display:grid;grid-template-columns:minmax(0,38%) 1fr;background:var(--teal);color:#fff}
+.top svg{display:block;width:100%;height:100%;min-height:150px}
+.top div{padding:16px;align-self:center}
+.top h2{font-size:clamp(23px,6.5vw,42px);overflow-wrap:anywhere}
+.top p{margin:8px 0 0;font-weight:500;font-size:17px;line-height:1.3}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;padding:20px 18px}
+.st dl,.st dd,.st dt{margin:0}.st dt{font-size:14px;color:#7a3a47}.st dd{font-weight:800;font-size:18px;line-height:1.25}
+.w{grid-column:1/-1}.st small{display:block;font-weight:400;font-size:14px}
+.bar{height:14px;border-radius:7px;background:#ecd6bd;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:7px}.v .bar i{background:var(--teal)}
+.pw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pw span{background:var(--ink);color:#fff;border-radius:8px;padding:5px 11px;font-size:15px;font-weight:500}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}.act button{min-height:54px;width:100%}
+#msg{min-height:24px;margin:10px 0 0;text-align:center}
+#list h2{font-size:clamp(24px,6vw,38px);margin:8px 0 16px}
+#ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+#ul li{display:grid;grid-template-columns:84px 1fr;background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden}
+#ul svg{width:84px;height:100%;background:var(--teal);display:block}
+#ul div{padding:10px 12px}#ul b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}#ul span{font-size:14px;display:block}
+#ul p{display:flex;gap:8px;margin:8px 0 0}#ul button{padding:6px 14px;font-size:15px;background:var(--sun)}#ul .x{background:#f0d9c2}
+</style>
+<section id="sheet" hidden><div class="card" id="card"></div><div class="act"><button id="save" class="big">Salvar personagem</button><button id="png">Baixar imagem</button><button id="edt">Editar no Sandbox</button><button id="new">Criar outro</button></div><p id="msg" role="status"></p></section>
+<style>
+.pg{max-width:760px;margin:auto;display:grid;gap:16px}.pg h2{font-size:clamp(24px,6vw,38px)}.pg p{margin:0}
+.box{background:var(--paper);color:var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px}.box h3{margin:0;font-size:20px;line-height:1.2;font-weight:800}.box small{font-size:14px;color:#6d3541}
+.pg input:not([type=checkbox]),.pg select{width:100%;min-height:46px;padding:6px 12px;border:2px solid #d9bfa3;border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+.box button{background:#f0d9c2}.box button.go,.box button.big{background:var(--sun)}.box label{font-weight:500;font-size:15px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end}
+.ck{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
+.pw button{background:var(--ink)!important;color:#fff;min-height:40px;padding:5px 11px;font-size:15px;font-weight:500}
+#ops{max-height:280px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border:2px solid #d9bfa3;border-radius:10px;padding:4px 12px;background:#fff}
+.rule{border-top:2px solid #e6cfb4;padding-top:14px;display:grid;gap:10px}
+#lst{font-weight:700}#log{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}#log li{display:flex;gap:10px;justify-content:space-between;align-items:center;overflow-wrap:anywhere}#log button{min-height:40px;padding:4px 12px;font-size:14px;flex:none}
+.pg details{line-height:1.5}.pg summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}.pg details ol{margin:0;padding-left:20px}
+</style>
+<section id="sand" class="pg" hidden><h2>Sandbox</h2><p>Escolha tudo na mão ou gire só a roleta que quiser.</p><div class="box" id="sbx"></div>
+<div class="box"><h3>Editar roletas</h3><label for="opk">Roleta<select id="opk"></select></label><form class="ln" id="opf"><label for="opn">Nova opção<input id="opn" maxlength="60" autocomplete="off"></label><button class="go">Adicionar</button></form><small id="opm" role="status">Desmarque o que você não quer que caia.</small><div id="ops"></div><label class="ck" for="opa"><input type="checkbox" id="opa">Usar essas roletas também no modo normal e na live</label><button id="opr">Restaurar esta roleta</button></div></section>
+<section id="live" class="pg" hidden><h2>Live do TikTok</h2>
+<div class="box"><h3>Conexão</h3><p id="lno" hidden>Aqui dentro do Claude a conexão com a live é bloqueada, mas dá para montar as regras e testar tudo. Para usar na live, abra a versão hospedada (a do zip).</p>
+<div id="lcn" style="display:grid;gap:12px"><label for="lsrc">Conectar por<select id="lsrc"><option value="tf">TikFinity (no computador)</option><option value="eu">Euler Stream (celular ou computador)</option></select></label>
+<div id="lha"><small>Deixe o app TikFinity para computador aberto e conectado na sua live, neste mesmo computador. Use o Chrome ou o Edge e, se ele perguntar, permita o acesso à rede local.</small></div>
+<div id="lhb" class="g2"><label for="lusr">Seu @ no TikTok<input id="lusr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="seuusuario"></label><label for="lkey">Chave de API<input id="lkey" type="password" autocomplete="off"></label><small style="grid-column:1/-1">Crie uma conta grátis em eulerstream.com e copie a chave de API. Ela fica guardada só neste aparelho; não mostre na live.</small></div>
+<button id="lgo" class="big">Conectar</button></div><p id="lst" role="status">Desconectado</p></div>
+<button id="lpl" class="big">Abrir o palco</button>
+<div class="box"><h3>Presentes e recompensas</h3><small>O presente com nome vale antes da regra de moedas. Se o nome não bater, use o botão “Criar regra” em Últimos eventos.</small><datalist id="gfs"></datalist><div id="rls" style="display:grid;gap:14px"></div><button id="radd">Adicionar regra</button></div>
+<div class="box"><h3>Andamento</h3><div class="g2"><label for="lspd">Velocidade das roletas<select id="lspd"><option value="2300">Normal</option><option value="1300">Rápida</option><option value="600">Turbo</option></select></label><label for="lsec">Ficha na tela<select id="lsec"><option value="4">4 segundos</option><option value="8">8 segundos</option><option value="15">15 segundos</option></select></label><label for="lmax">Máximo de entradas por combo<input id="lmax" type="number" min="1" max="50" inputmode="numeric"></label></div><label class="ck" for="lsav"><input type="checkbox" id="lsav">Salvar os personagens da live sozinho</label></div>
+<div class="box"><h3>Fila</h3><form class="ln" id="mqf"><label for="mqn">Colocar um nome na mão<input id="mqn" maxlength="30" autocomplete="off"></label><button class="go">Colocar</button></form><p id="lqt"></p><button id="lqc">Limpar fila</button></div>
+<div class="box"><h3>Últimos eventos</h3><ul id="log"><li>Nada ainda.</li></ul></div></section>
+<section id="list" hidden><h2>Personagens salvos</h2><p id="none">Nenhum personagem salvo ainda. Crie um e toque em “Salvar personagem” na ficha dele.</p><ul id="ul"></ul><div class="act"><button id="back" class="big">Criar personagem</button></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), T=s=>s.split('|');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+// ---------- LISTAS DAS ROLETAS ----------
+// espécie: [nome, cor da pele, marcas do retrato]
+const SP=[["Humano","#e8b48c",""],["Elfo","#f0cfae","e"],["Elfo negro","#76608a","e"],["Anão","#d99b74","b"],["Orc","#7da453","et"],["Goblin","#9cc552","e-"],["Vampiro","#efe3e2","f"],["Lobisomem","#94704f","kfu"],["Demônio","#c9403c","hfw"],["Anjo","#f5d6b8","ao"],["Anjo caído","#cdb5aa","wo"],["Dragão","#36a574","hwd-"],["Meio-dragão","#e0a77f","hd"],["Fada","#f9d3e2","ei"],["Sereia","#83d4cd","x"],["Fantasma","#e3f1f7","g-"],["Zumbi","#a1b98e","z"],["Esqueleto","#f5eedd","s-"],["Androide","#bcc7cf","r-"],["Ciborgue","#e0a985","y"],["Alienígena","#a0d791","n-"],["Saiyajin","#efbf98","S"],["Shinigami","#ead8cc","z"],["Titã","#e39a80","t"],["Gigante","#d8a37c","b"],["Ciclope","#d0a070","c-"],["Minotauro","#8b5a3c","hku-"],["Centauro","#c98e62","e"],["Kitsune","#f6c79c","kf"],["Tengu","#dc4b42","w"],["Oni","#d84a3a","ht"],["Slime","#55bdea","l-"],["Golem","#a89a88","q-"],["Elemental de fogo","#ff9440","F"],["Górgona","#93b96e","mf"],["Quimera","#cf9550","khwf"],["Ninfa","#b9d99a","ev"],["Homem-lagarto","#6da64e","df-"],["Semideus","#eebb8c","o"],["Homúnculo","#d9c8d8","y"]];
+const AN=T("Goku (Dragon Ball)|Vegeta (Dragon Ball)|Naruto (Naruto)|Sasuke (Naruto)|Itachi (Naruto)|Madara (Naruto)|Luffy (One Piece)|Zoro (One Piece)|Ichigo (Bleach)|Aizen (Bleach)|Saitama (One Punch Man)|Gojo (Jujutsu Kaisen)|Sukuna (Jujutsu Kaisen)|Tanjiro (Demon Slayer)|Muzan (Demon Slayer)|Eren (Attack on Titan)|Levi (Attack on Titan)|Light Yagami (Death Note)|L (Death Note)|Edward Elric (Fullmetal Alchemist)|Gon (Hunter x Hunter)|Killua (Hunter x Hunter)|Meruem (Hunter x Hunter)|Deku (My Hero Academia)|All Might (My Hero Academia)|Rimuru (Slime Isekai)|Sung Jin-woo (Solo Leveling)|Dio Brando (JoJo)|Seiya (Cavaleiros do Zodíaco)|Lelouch (Code Geass)|Não foi reencarnação");
+const TI=T("Lenda Esquecida|Rei dos Demônios|Portador do Caos|Lâmina do Amanhecer|Sombra Eterna|Última Esperança|Flagelo dos Deuses|Guardião do Véu|Devorador de Mundos|Mestre das Mil Artes|O Invicto|Imperador do Vazio|Filho da Tempestade|Caçador de Dragões|Punho do Destino|Viajante do Tempo|O Amaldiçoado|Coração de Ferro|Senhor das Marés|Arauto do Fim|Herói Relutante|Anjo da Vingança|Olho que Tudo Vê|Rei Sem Coroa|O Mais Forte|Lobo Solitário|Chama Imortal|Juiz das Almas|Mercador de Segredos|Sábio da Montanha|Terror dos Sete Mares|O Impostor|Estrela Cadente|Colecionador de Almas|Protetor dos Fracos|O Preguiçoso|Quebrador de Correntes|Deus em Treinamento|Carrasco Real|Personagem Secundário");
+const F=T("11-C:Hipoverso Baixo|11-B:Hipoverso|11-A:Hipoverso Alto|10-C:Humano Abaixo da Média|10-B:Humano|10-A:Atleta|9-C:Rua|9-B:Parede|9-A:Prédio Pequeno|8-C:Prédio|High 8-C:Prédio Grande|8-B:Quarteirão|8-A:Múltiplos Quarteirões|Low 7-C:Vila Pequena|7-C:Vila|High 7-C:Vila Grande|Low 7-B:Cidade Pequena|7-B:Cidade|7-A:Montanha|High 7-A:Montanha Grande|6-C:Ilha|High 6-C:Ilha Grande|Low 6-B:País Pequeno|6-B:País|High 6-B:País Grande|6-A:Continente|High 6-A:Multicontinente|5-C:Lua|Low 5-B:Planeta Pequeno|5-B:Planeta|5-A:Planeta Grande|High 5-A:Estrela Anã|Low 4-C:Estrela Pequena|4-C:Estrela|High 4-C:Estrela Grande|4-B:Sistema Solar|4-A:Multissistema Solar|3-C:Galáxia|3-B:Multigaláxia|3-A:Universo|High 3-A:Universo Alto|Low 2-C:Universo+|2-C:Multiverso Baixo|2-B:Multiverso|2-A:Multiverso+|Low 1-C:Multiverso Complexo Baixo|1-C:Multiverso Complexo|High 1-C:Multiverso Complexo Alto|1-B:Hiperverso|High 1-B:Hiperverso Alto|Low 1-A:Outerverso Baixo|1-A:Outerverso|High 1-A:Outerverso Alto|0:Sem Limites").map(s=>s.replace(':',' · '));
+const PO=T("Pirocinese|Criocinese|Eletrocinese|Hidrocinese|Geocinese|Aerocinese|Telecinese|Telepatia|Teletransporte|Voo|Invisibilidade|Intangibilidade|Superforça|Supervelocidade|Regeneração|Imortalidade|Controle do Tempo|Controle do Espaço|Controle da Gravidade|Manipulação da Realidade|Manipulação de Almas|Manipulação de Sangue|Manipulação de Sombras|Manipulação de Luz|Magnetismo|Controle de Plantas|Falar com Animais|Metamorfose|Clonagem|Invocação|Necromancia|Ilusionismo|Hipnose|Controle Mental|Precognição|Clarividência|Cura|Absorção de Poder|Cópia de Poderes|Anulação de Poderes|Campo de Força|Rajadas de Energia|Veneno|Ácido|Controle do Som|Manipulação da Sorte|Causalidade|Criação de Matéria|Destruição Conceitual|Viagem Dimensional|Mudança de Tamanho|Elasticidade|Pele de Metal|Visão de Raio X|Olhos de Laser|Controle de Sonhos|Manipulação do Caos|Portais|Evolução Reativa|Tecnopatia");
+const AR=T("Excalibur (Rei Arthur)|Mjölnir (Thor)|Stormbreaker (Marvel)|Manopla do Infinito (Marvel)|Escudo do Capitão América (Marvel)|Garras de Adamantium (Marvel)|Lança-teias (Homem-Aranha)|Laço da Verdade (DC)|Batarangue (DC)|Anel dos Lanternas Verdes (DC)|Sabre de Luz (Star Wars)|Sabre Negro (Star Wars)|Master Sword (Zelda)|Buster Sword (Final Fantasy VII)|Masamune (Final Fantasy VII)|Gunblade (Final Fantasy VIII)|Keyblade (Kingdom Hearts)|Lâminas do Caos (God of War)|Machado Leviatã (God of War)|Rebellion (Devil May Cry)|Yamato (Devil May Cry)|Ebony & Ivory (Devil May Cry)|Energy Sword (Halo)|Gravity Gun (Half-Life)|Portal Gun (Portal)|BFG 9000 (Doom)|Motosserra do Slayer (Doom)|Lancer (Gears of War)|Hidden Blade (Assassin's Creed)|Moonlight Greatsword (Dark Souls)|Frostmourne (Warcraft)|Rios de Sangue (Elden Ring)|Espada de Diamante (Minecraft)|Tridente (Minecraft)|Mega Buster (Mega Man)|Martelo do Mario (Super Mario)|Kunai do Scorpion (Mortal Kombat)|Zangetsu (Bleach)|Kyoka Suigetsu (Bleach)|Samehada (Naruto)|Kusanagi (Naruto)|Gunbai do Madara (Naruto)|Wado Ichimonji (One Piece)|Enma (One Piece)|Yoru (One Piece)|Bastão Mágico (Dragon Ball)|Dragon Slayer (Berserk)|Tessaiga (Inuyasha)|Ea (Fate)|Gáe Bolg (Fate)|Death Note (Death Note)|Lâmina Nichirin (Demon Slayer)|Equipamento DMT (Attack on Titan)|Nuvem Itinerante (Jujutsu Kaisen)|Foice da Maka (Soul Eater)|Ferroada (O Senhor dos Anéis)|Andúril (O Senhor dos Anéis)|Varinha das Varinhas (Harry Potter)|Garralonga (Game of Thrones)|Espada de Finn (Hora de Aventura)");
+const VE=T("Imóvel:0 m/s|Abaixo da média humana:até 5 m/s|Humano normal:5 a 7,7 m/s|Atlético:7,7 a 9,8 m/s|Pico humano:9,8 a 12,5 m/s|Super-humano:12,5 a 34,3 m/s|Subsônico:Mach 0,1 a 0,5|Subsônico+:Mach 0,5 a 0,9|Transônico:Mach 0,9 a 1,1|Supersônico:Mach 1,1 a 2,5|Supersônico+:Mach 2,5 a 5|Hipersônico:Mach 5 a 10|Hipersônico+:Mach 10 a 25|Altamente Hipersônico:Mach 25 a 50|Altamente Hipersônico+:Mach 50 a 100|Massivamente Hipersônico:Mach 100 a 1.000|Massivamente Hipersônico+:Mach 1.000 a 1% da luz|Sub-Relativístico:1% a 5% da luz|Sub-Relativístico+:5% a 10% da luz|Relativístico:10% a 50% da luz|Relativístico+:50% a 100% da luz|Velocidade da Luz:exatamente a da luz|FTL:1 a 10 vezes a luz|FTL+:10 a 100 vezes a luz|MFTL:100 a 1.000 vezes a luz|MFTL+:mais de 1.000 vezes a luz|Infinita:qualquer distância em tempo finito|Imensurável:além do tempo linear|Irrelevante:além do conceito de velocidade|Onipresente:já está em todo lugar").map(s=>s.split(':'));
+const ID=T("5 anos|8 anos|10 anos|12 anos|14 anos|15 anos|16 anos|17 anos|18 anos|19 anos|20 anos|22 anos|25 anos|28 anos|30 anos|35 anos|40 anos|50 anos|60 anos|70 anos|85 anos|100 anos|150 anos|300 anos|500 anos|1.000 anos|5.000 anos|10.000 anos|1 milhão de anos|1 bilhão de anos|Mais velho que o universo|Idade desconhecida");
+const SN=T("Sim|Não|Sim|Não|Sim|Não|Sim|Não|Sim|Não"), QT=T("1|2|3|4|5|6|7|8|1|2|3|4|5|6|7|8");
+
+// ---------- ORDEM ----------
+const NR='Não foi reencarnação';
+const BASE={esp:SP.map(s=>s[0]),ree:AN,tit:TI,frc:F,pod:PO,arm:AR,vel:VE.map(v=>v[0]),ida:ID};
+const KEY='roleta-personagens',rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))||d}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch(e){return false}};
+let OPT={off:{},add:{},all:false,...rd('-opcoes',{})};
+const opts=k=>S.mode=='s'||OPT.all?[...BASE[k].filter(x=>!(OPT.off[k]||[]).includes(x)),...(OPT.add[k]||[]).filter(x=>!(OPT.off[k]||[]).includes(x))]:BASE[k];
+const avail=()=>opts('pod').filter(p=>!S.r.pods.includes(p));
+const W={esp:["Espécie"],ree:["Reencarnou em quem?"],tit:["Título"],frc:["Força"],temP:["Tem poderes?",()=>SN],qtd:["Quantos poderes?",()=>QT],pod:["Poder",avail],temA:["Tem alguma arma?",()=>SN],arm:["Qual arma?"],vel:["Velocidade"],ida:["Idade"]};
+for(const k in W)W[k][1]=W[k][1]||(()=>opts(k));
+const next=r=>!r.esp?'esp':!r.ree?'ree':!r.tit?'tit':!r.frc?'frc':!r.temP?'temP':r.temP=='Sim'&&!r.qtd?'qtd':r.temP=='Sim'&&r.pods.length<+r.qtd&&avail().length?'pod':!r.temA?'temA':r.temA=='Sim'&&!r.arm?'arm':!r.vel?'vel':!r.ida?'ida':null;
+// sorte: aumenta as fatias boas (força, velocidade, quantidade de poderes e "Sim")
+const LK={'0.2':'Azar','1':'Sorte normal','2':'Sorte 2x','3':'Sorte 3x','5':'Sorte 5x','10':'Sorte 10x'};
+const wt=(k,v)=>{const m=S.luck||1,q=k=='frc'?F.indexOf(v)/(F.length-1):k=='vel'?BASE.vel.indexOf(v)/(VE.length-1):k=='qtd'?(v-1)/7:k=='temP'||k=='temA'?+(v=='Sim'):0;return m**(2*Math.max(0,q))};
+const title=k=>k=='pod'&&S.one?'Novo poder':k=='pod'?`Poder ${S.r.pods.length+1} de ${S.r.qtd}`:W[k][0];
+const extra=(k,v)=>k=='qtd'&&S.live&&S.live.pods?'Mais '+S.live.pods+' do presente':k=='vel'?VE.find(x=>x[0]==v)[1]:k=='frc'?'Tier '+v.split(' · ')[0]+' da VS Battles Wiki':'';
+let S={view:'start',name:'',r:{pods:[]},auto:false,id:null,mode:'n',luck:1,one:null,live:null};
+const isAuto=()=>S.mode=='l'||(S.auto&&!S.one);
+
+// ---------- ROLETA ----------
+const cv=$('cv'),c=cv.getContext('2d'),COL=['#ffcf33','#0f9484','#fff5e4','#2456b8','#f2679f','#ff7f3a'],PI2=Math.PI*2;
+let items=[],fs=[],rot=0,zoom=1,flick=0,lit=0,won=-1,spin=null,cur=null,st=[],sz=[];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function build(k){cur=k;items=W[k][1]();won=-1;const w=items.map(v=>wt(k,v)),sum=w.reduce((a,b)=>a+b,0);let acc=0;sz=w.map(x=>x/sum*PI2);st=sz.map(x=>(acc+=x)-x);
+ fs=items.map((t,i)=>{const m=Math.min(44,440*.88*sz[i]*.74);c.font=`700 ${m}px Rubik,sans-serif`;return Math.min(m,m*285/c.measureText(t).width)});draw()}
+function draw(){const n=items.length;c.clearRect(0,0,1000,1000);
+ c.fillStyle='#4a0613';c.beginPath();c.arc(500,508,492,0,PI2);c.fill();c.fillStyle='#ffcf33';c.beginPath();c.arc(500,500,490,0,PI2);c.fill();c.fillStyle='#6d0a1c';c.beginPath();c.arc(500,500,480,0,PI2);c.fill();
+ c.save();c.beginPath();c.arc(500,500,440,0,PI2);c.clip();c.translate(940,500);c.scale(zoom,zoom);c.translate(-440,0);c.rotate(rot);
+ for(let i=0;i<n;i++){let q=i%6;if(i==n-1&&q==0)q=3;c.fillStyle=COL[q];c.beginPath();c.moveTo(0,0);c.arc(0,0,441,st[i],st[i]+sz[i]+.002);c.fill()}
+ for(let i=0;i<n;i++){if(fs[i]*zoom<4)continue;let q=i%6;if(i==n-1&&q==0)q=3;c.save();c.rotate(st[i]+sz[i]/2);c.fillStyle=q==1||q==3?'#fff':'#2a0a12';c.font=`700 ${fs[i]}px Rubik,sans-serif`;c.textAlign='right';c.textBaseline='middle';c.fillText(items[i],400,1);c.restore()}
+ if(won>=0){c.strokeStyle='#2a0a12';c.lineWidth=7/zoom;c.lineJoin='round';c.beginPath();c.moveTo(0,0);c.arc(0,0,438,st[won],st[won]+sz[won]);c.closePath();c.stroke()}
+ c.fillStyle='#6d0a1c';c.beginPath();c.arc(0,0,72,0,PI2);c.fill();c.fillStyle='#ffcf33';c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,q=i%2?20:48;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.fill();
+ c.restore();
+ for(let i=0;i<28;i++){const a=(i+.5)*PI2/28;c.fillStyle=(i+lit)%2?'#fff5c2':'#d98a1a';c.beginPath();c.arc(500+460*Math.cos(a),500+460*Math.sin(a),10,0,PI2);c.fill()}
+ c.save();c.translate(972,500);c.rotate(flick);c.fillStyle='#2a0a12';c.beginPath();c.moveTo(-82,6);c.lineTo(22,-36);c.lineTo(22,48);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(-82,0);c.lineTo(20,-40);c.lineTo(20,40);c.fill();c.restore()}
+const at=()=>{const a=((-rot)%PI2+PI2)%PI2;let i=items.length-1;while(i&&st[i]>a)i--;return i};
+let ac=null,sound=true;
+function beep(f,d,v,t='triangle',w=0){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+function wake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function start(){const k=S.one||next(S.r);if(!k)return;clearTimeout(tm);build(k);if(!items.length)return;const au=isAuto(),dur=S.mode=='l'?+L.spd:2300;
+ const x=Math.random()*PI2;let i=items.length-1;while(i&&st[i]>x)i--;const from=rot%PI2;
+ let to=-(st[i]+sz[i]*(.15+.7*Math.random()));while(to>from-PI2*(au?dur<1000?1:3:6))to-=PI2;
+ spin={k,i,from,to,z0:zoom,z1:Math.max(1,Math.min(2.6,.314/sz[i])),t0:performance.now(),d:calm?1:au?dur:4600,last:-1,lt:0};
+ $('out').className='';$('ttl').textContent=title(k);$('go').textContent='Parar agora';requestAnimationFrame(step)}
+function step(t){const s=spin;if(!s)return;const p=Math.max(0,Math.min(1,(t-s.t0)/s.d)),e=1-(1-p)**3.6;
+ rot=s.from+(s.to-s.from)*e;
+ const q=p<.12?0:Math.max(0,Math.min(1,(p-.3)/.4)),zq=q*q*(3-2*q);zoom=p<.12?s.z0+(1-s.z0)*(p/.12):1+(s.z1-1)*zq;
+ const h=at();if(h!=s.last){s.last=h;flick=-.28;$('out').firstChild.textContent=items[h];$('out').lastChild.textContent='';if(t-s.lt>45){s.lt=t;beep(620,.04,.12,'square')}}
+ flick*=.8;lit=Math.floor(t/140)%2;draw();p<1?requestAnimationFrame(step):land()}
+let tm=0;
+function land(){const s=spin;spin=null;rot=s.to;zoom=s.z1;won=s.i;flick=0;draw();const v=items[s.i];
+ if(s.k=='pod')S.r.pods.push(v);else S.r[s.k]=v;
+ if(s.k=='qtd'&&S.live&&S.live.pods)S.r.qtd=String(+v+S.live.pods);
+ [523,659,784].forEach((f,i)=>beep(f,.25,.14,'triangle',i*.09));
+ $('out').className='win';$('out').firstChild.textContent=v;$('out').lastChild.textContent=extra(s.k,v);
+ panel();draft();if(isAuto())tm=setTimeout(advance,calm?1500:S.mode=='l'?Math.max(450,L.spd/2.2):1100)}
+function advance(){clearTimeout(tm);if(S.view!='spin')return;if(S.one)return go('sand');next(S.r)?start():(S.id=null,go('sheet'))}
+function panel(){if(S.one){$('go').textContent='Voltar ao Sandbox';$('got').innerHTML='';return}const k=next(S.r);$('go').textContent=k?(S.r.esp?'Girar: '+title(k).replace('?',''):'Girar'):'Ver personagem';
+ const r=S.r;$('got').innerHTML=[r.esp,r.ree&&(r.ree==NR?r.ree:'Foi '+r.ree),r.tit,r.frc,r.temP=='Não'&&'Sem poderes',...r.pods,r.temA=='Não'&&'Sem arma',r.arm,r.vel,r.ida].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}
+
+// ---------- RETRATO ----------
+function face(ch){const r=ch.r,s=SP.find(x=>x[0]==r.esp)||SP[0],f=s[2],k=s[1],has=x=>f.includes(x);
+ let h=7;for(const x of ch.name+r.tit)h=(h*31+x.charCodeAt(0))>>>0;
+ const hc=has('F')?'#ffd23b':['#2a1a1e','#7a3b1d','#f2c14a','#e9e4df','#b3172f','#2456b8','#f2679f','#4b8f5a'][h%8],oc=['#2456b8','#b3172f','#3b2a55','#d9721f','#2a2a33'][(h>>>4)%5],ey=['#2a0a12','#7a1020','#1d4fa8','#1d6b3a'][(h>>>7)%4],D='#0002',mir=x=>x+`<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`;let o='<rect width="200" height="200" fill="#0f9484"/><circle cx="100" cy="96" r="84" fill="#2db3a0"/>';
+ if(has('w'))o+=mir('<path d="M80 150C40 130 30 90 6 58c30 0 52 12 62 40 6 16 12 30 12 52Z" fill="#4a1a2a"/><path d="M80 150C52 124 40 92 6 58" stroke="#7d3348" stroke-width="4" fill="none"/>');
+ if(has('a'))o+=mir('<path d="M84 156C30 150 4 110 8 50c14 10 20 16 30 22 24 16 44 40 46 84Z" fill="#fff"/><path d="M20 84c20 14 36 26 46 48M16 110c18 12 32 20 46 30" stroke="#cfe3e6" stroke-width="5" fill="none" stroke-linecap="round"/>');
+ if(has('i'))o+=mir('<ellipse cx="44" cy="92" rx="22" ry="48" transform="rotate(-32 44 92)" fill="#e9fbff" opacity=".8"/><ellipse cx="46" cy="150" rx="15" ry="32" transform="rotate(-70 46 150)" fill="#ffe1f0" opacity=".8"/>');
+ if(has('F'))o+='<path d="M46 112C30 70 58 62 56 26c18 10 22 22 26 32C84 36 96 22 106 8c4 22 18 30 22 48 8-8 10-18 10-26 20 26 26 50 16 82Z" fill="#ffd23b"/>';
+ if(has('m'))o+=[20,44,70,98,128,154,178].map((x,i)=>`<path d="M100 70Q${x+(i%2?18:-10)} 60 ${x} ${i%6?22+Math.abs(i-3)*8:66}" stroke="#4d7f3a" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="${x-2}" cy="${i%6?21+Math.abs(i-3)*8:65}" r="2" fill="#fff"/>`).join('');
+ o+=has('g')?`<path d="M48 200V100h104v100l-16-14-18 14-18-14-18 14-18-14Z" fill="${k}"/>`:has('l')?`<path d="M14 200C20 150 60 140 100 140s80 10 86 60Z" fill="${k}"/>`:`<path d="M20 200c2-34 28-46 60-50h40c32 4 58 16 60 50Z" fill="${oc}"/><path d="M100 150h20c32 4 58 16 60 50h-60Z" fill="${D}"/><path d="M80 128h40v24a20 14 0 0 1-40 0Z" fill="${k}"/><path d="M80 134h40v8q-20 14-40 0Z" fill="${D}"/>`;
+ if(has('e'))o+=mir(`<path d="M58 100C40 92 26 80 14 62c22 2 38 8 48 20Z" fill="${k}"/><path d="M54 94C42 88 32 80 24 70" stroke="${D}" stroke-width="5" fill="none"/>`);else if(!/[grlqskx]/.test(f))o+=mir(`<circle cx="54" cy="100" r="11" fill="${k}"/>`);
+ if(has('x'))o+=mir('<path d="M58 84 22 70l12 18-16 8 18 8-8 16 32-10Z" fill="#2f8f9c"/>');
+ if(has('k'))o+=mir(`<path d="M54 74 46 18l42 30Z" fill="${k}"/><path d="M58 62 54 32l22 17Z" fill="#f2a5a0"/>`);
+ if(has('h'))o+=mir('<path d="M66 58C46 50 40 30 48 8c8 18 20 26 38 38Z" fill="#f3e3c3"/><path d="M48 8c8 18 20 26 38 38l-8 5C58 42 48 28 48 8Z" fill="#c9a877"/>');
+ if(has('n'))o+=mir(`<path d="M80 50Q74 28 58 20" stroke="${k}" stroke-width="6" fill="none"/><circle cx="56" cy="18" r="8" fill="#ffcf33"/>`);
+ if(has('r'))o+=`<path d="M100 44V20" stroke="#5c6870" stroke-width="6"/><circle cx="100" cy="18" r="9" fill="#ff5a4a"/><rect x="52" y="42" width="96" height="98" rx="16" fill="${k}"/><path d="M100 42h32a16 16 0 0 1 16 16v66a16 16 0 0 1-16 16h-32Z" fill="${D}"/>`;
+ else if(has('q'))o+=`<path d="M52 60 70 40h62l16 24v58l-20 20H70L50 118Z" fill="${k}"/><path d="M132 40l16 24v58l-20 20h-24l20-40Z" fill="${D}"/><path d="M62 70l14 10-6 14M120 128l8-14" stroke="#6d6254" stroke-width="4" fill="none"/>`;
+ else if(has('l'))o+=`<path d="M44 150C40 60 80 36 100 24c20 12 60 36 56 126Z" fill="${k}"/><ellipse cx="76" cy="72" rx="8" ry="14" fill="#fff9" transform="rotate(24 76 72)"/>`;
+ else o+=`<path d="M54 86c0-30 20-46 46-46s46 16 46 46c0 34-22 58-46 58S54 120 54 86Z" fill="${k}"/><path d="M118 43c18 7 28 22 28 43 0 34-22 58-46 58-4 0-8-1-12-2 30-8 42-60 30-99Z" fill="${D}"/>`;
+ if(has('d'))o+='<path d="M62 108l7 7 7-7M66 120l7 7 7-7M124 108l7 7 7-7M120 120l7 7 7-7" stroke="#0004" stroke-width="3" fill="none"/>';
+ if(has('u'))o+=`<ellipse cx="100" cy="116" rx="25" ry="19" fill="#fff5"/><ellipse cx="100" cy="106" rx="10" ry="7" fill="#2a0a12"/>`;
+ if(has('c'))o+='<circle cx="100" cy="86" r="22" fill="#fff"/><circle cx="102" cy="88" r="11" fill="#1d6b3a"/><circle cx="102" cy="88" r="5" fill="#111"/>';
+ else if(has('s'))o+=mir('<ellipse cx="80" cy="90" rx="14" ry="16" fill="#2a0a12"/><circle cx="82" cy="92" r="4" fill="#ff5a4a"/>')+'<path d="M100 104l-6 12h12Z" fill="#2a0a12"/>';
+ else if(has('n'))o+=mir('<ellipse cx="78" cy="92" rx="13" ry="19" transform="rotate(-24 78 92)" fill="#14202a"/><circle cx="75" cy="84" r="4" fill="#fff"/>');
+ else if(has('r'))o+='<rect x="64" y="72" width="72" height="26" rx="13" fill="#14202a"/><circle cx="83" cy="85" r="7" fill="#5cf0dc"/><circle cx="117" cy="85" r="7" fill="#5cf0dc"/>';
+ else o+=mir(`<ellipse cx="80" cy="92" rx="10" ry="11" fill="#fff"/><circle cx="82" cy="93" r="6.5" fill="${ey}"/><circle cx="80" cy="90" r="2" fill="#fff"/><path d="M68 77q11-7 22 0" stroke="#2a0a12" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+ if(has('y'))o+='<path d="M106 58h36q6 26-2 50h-34Z" fill="#8d9aa3"/><circle cx="121" cy="90" r="11" fill="#14202a"/><circle cx="121" cy="90" r="5" fill="#ff5a4a"/>';
+ if(!/[rslFmS-]/.test(f))o+=[`<path d="M50 92C42 44 66 26 102 26s56 22 48 66c-8-12-12-22-14-30-22 6-52 4-66-4-6 10-12 20-20 34Z" fill="${hc}"/>`,`<path d="M48 86 40 54l18 4-4-28 24 14 10-26 18 22 20-18 4 26 24-8-6 24 12 4-10 22-12-24-14 6-10-10-14 10-14-10-14 12-10-4Z" fill="${hc}"/>`,`<path d="M50 150C36 60 60 26 100 26s64 34 50 124l-14-10c6-34 2-56-6-74-16-2-34-8-44-14-4 20-26 50-22 88Z" fill="${hc}"/>`][(h>>>10)%3];
+ if(has('S'))o+='<path d="M50 90 22 74l20-6L18 38l30 6L44 10l30 22L92 0l16 28 28-24-2 32 34-8-20 28 26 8-22 26-12-28-18 4-12-14-14 16-16-12-14 18Z" fill="#1d1518"/>';
+ if(has('v'))o+='<path d="M52 60q18-26 48-24 30-2 48 24" stroke="#4b8f3a" stroke-width="7" fill="none"/>'+[56,76,100,124,144].map((x,i)=>`<circle cx="${x}" cy="${[54,42,36,42,54][i]}" r="8" fill="${i%2?'#fff5e4':'#f2679f'}"/>`).join('');
+ if(has('b'))o+=`<path d="M56 104c10 10 24 6 44 6s34 4 44-6c4 40-20 70-44 80-24-10-48-40-44-80Z" fill="${hc}"/><path d="M86 122q14 9 28 0" stroke="#2a0a12" stroke-width="5" fill="none"/>`;
+ else if(has('s'))o+='<path d="M78 126h44M84 120v13M92 120v13M100 120v13M108 120v13M116 120v13" stroke="#2a0a12" stroke-width="3"/>';
+ else if(has('r'))o+='<path d="M80 116h40M80 124h40" stroke="#14202a" stroke-width="4"/>';
+ else o+=['<path d="M86 123q14 9 28 0" stroke="#2a0a12" stroke-width="4" fill="none" stroke-linecap="round"/>','<path d="M88 125h24" stroke="#2a0a12" stroke-width="4" stroke-linecap="round"/>','<path d="M88 126q14 2 26-7" stroke="#2a0a12" stroke-width="4" fill="none" stroke-linecap="round"/>'][(h>>>13)%3];
+ if(has('f'))o+=mir('<path d="M88 124l4 11 4-10Z" fill="#fff"/>');
+ if(has('t'))o+=mir('<path d="M86 127l-3-15 9 13Z" fill="#fff"/>');
+ if(has('z'))o+='<path d="M60 100l20 10M64 108l5-9M71 111l5-9" stroke="#2a0a12" stroke-width="3" stroke-linecap="round"/>';
+ if(has('o'))o+='<ellipse cx="100" cy="14" rx="34" ry="8" fill="none" stroke="#ffe169" stroke-width="7"/>';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`}
+
+// ---------- FICHA ----------
+const pf=r=>Math.max(2,F.indexOf(r.frc)/(F.length-1)*100),pv=r=>Math.max(2,VE.findIndex(v=>v[0]==r.vel)/(VE.length-1)*100);
+const ree=r=>r.ree==NR?r.ree:'Reencarnação de '+r.ree;
+function sheet(){const r=S.r,d=(t,v,x='')=>`<dl class="${x}"><dt>${t}</dt><dd>${v}</dd></dl>`;
+ $('card').innerHTML=`<div class="top">${face(S)}<div><h2>${esc(S.name)}</h2><p>${esc(r.tit)}</p></div></div><div class="st">${d('Espécie',esc(r.esp))+d('Idade',esc(r.ida))+d('Reencarnação',esc(r.ree),'w')}${d('Força',`${esc(r.frc)}<div class="bar"><i style="width:${pf(r)}%"></i></div>`,'w')}${d('Velocidade',`${esc(r.vel)}<small>${esc(extra('vel',r.vel))}</small><div class="bar"><i style="width:${pv(r)}%"></i></div>`,'w v')}${d(r.pods.length?`Poderes (${r.pods.length})`:'Poderes',r.pods.length?`<div class="pw">${r.pods.map(p=>`<span>${esc(p)}</span>`).join('')}</div>`:'Nenhum','w')}${d('Arma',esc(r.arm||'Nenhuma'),'w')}</div>`;
+ const sv=!!S.id&&S.id in all;$('save').disabled=sv;$('save').textContent=sv?'Personagem salvo':'Salvar personagem';$('msg').textContent=''}
+
+// ---------- SALVAR (neste aparelho e, dentro do Claude, na conta) ----------
+let all={},dead=[],col=null;
+try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');all=j.all||{};dead=j.dead||[]}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({all,dead}));return true}catch(e){return false}};
+const draft=()=>{if(S.mode=='l')return;try{localStorage.setItem(KEY+'-atual',JSON.stringify(S))}catch(e){}};
+const count=()=>{$('nav').textContent=S.view=='list'?'Voltar':`Salvos (${Object.keys(all).length})`};
+async function cloud(){try{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const k=db.collection('data/users/'+id),q=await k.get();col=k;
+ const there={};q.docs.forEach(d=>{const v=d.data();if(v&&v.r&&v.name)there[d.id]=v});
+ for(const i of dead)if(there[i]){k.doc(i).delete().catch(()=>{});delete there[i]}
+ for(const i in all)if(!there[i])k.doc(i).set(all[i]).catch(()=>{});
+ all={...all,...JSON.parse(JSON.stringify(there))};keep();count();if(S.view=='list')list()}catch(e){}}
+async function save(){const id='p'+Date.now(),ch={name:S.name,r:JSON.parse(JSON.stringify(S.r)),t:Date.now()};all[id]=ch;S.id=id;let ok=keep();$('save').disabled=true;$('save').textContent='Salvando…';
+ if(col)try{await col.doc(id).set(ch);ok=true}catch(e){}
+ if(!ok){delete all[id];if(S.id==id)S.id=null}
+ if(S.view=='sheet'){sheet();$('msg').textContent=ok?'Pronto! Ele está em “Salvos”, lá em cima.':'Não deu para salvar aqui. Use “Baixar imagem” para guardar a ficha.'}count();draft()}
+function list(){const k=Object.keys(all).sort((a,b)=>all[b].t-all[a].t);$('none').hidden=!!k.length;
+ $('ul').innerHTML=k.map(i=>{const p=all[i];return`<li>${face(p)}<div><b>${esc(p.name)}</b><span>${esc(p.r.tit)}</span><span>${esc(p.r.esp)}, ${esc(p.r.frc)}</span><p><button data-o="${esc(i)}">Ver ficha</button><button class="x" data-x="${esc(i)}">Excluir</button></p></div></li>`}).join('')}
+$('ul').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.o,x=b.dataset.x;
+ if(o){S.name=all[o].name;S.r=JSON.parse(JSON.stringify(all[o].r));S.id=o;S.mode='n';S.live=null;S.one=null;go('sheet')}
+ else if(b.dataset.s){delete all[x];dead.push(x);if(S.id==x)S.id=null;keep();if(col)col.doc(x).delete().catch(()=>{});list();count()}
+ else{b.dataset.s=1;b.textContent='Confirmar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='Excluir'}},3000)}};
+
+// ---------- IMAGEM ----------
+let dl=null;
+async function png(){const m=$('msg');m.textContent='Gerando imagem…';try{const ch={name:S.name,r:S.r},r=S.r;await document.fonts.ready;
+ const k=document.createElement('canvas'),x=k.getContext('2d');k.width=1080;k.height=4200;
+ const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(face(ch));await im.decode();
+ x.fillStyle='#fff5e4';x.fillRect(0,0,1080,4200);x.fillStyle='#0f9484';x.fillRect(0,0,1080,430);x.drawImage(im,0,0,430,430);
+ const wrap=(t,X,y,w,lh)=>{let l='';for(const q of t.split(' ')){if(l&&x.measureText(l+' '+q).width>w){x.fillText(l,X,y);y+=lh;l=q}else l=l?l+' '+q:q}x.fillText(l,X,y);return y+lh};
+ x.fillStyle='#fff';x.textBaseline='top';let z=72;do{x.font=`${z}px Bungee,Impact`;z-=4}while(z>26&&Math.max(...ch.name.split(' ').map(q=>x.measureText(q).width))>590);
+ let y=wrap(ch.name,460,ch.name.length>16?70:130,590,z+10);x.font='500 38px Rubik';wrap(r.tit,460,y+12,590,46);
+ y=475;const row=(a,b,p,cl)=>{x.fillStyle='#7a3a47';x.font='400 30px Rubik';x.fillText(a,60,y);x.fillStyle='#2a0a12';x.font='800 42px Rubik';y=wrap(b,60,y+38,960,50);if(p!=null){x.fillStyle='#ecd6bd';x.fillRect(60,y+4,960,24);x.fillStyle=cl;x.fillRect(60,y+4,9.6*p,24);y+=32}y+=26};
+ row('Espécie',r.esp);row('Idade',r.ida);row('Reencarnação',r.ree);row('Força',r.frc,pf(r),'#b3172f');row('Velocidade',`${r.vel} (${extra('vel',r.vel)})`,pv(r),'#0f9484');row('Poderes',r.pods.join(', ')||'Nenhum');row('Arma',r.arm||'Nenhuma');
+ x.fillStyle='#b3172f';x.fillRect(0,y,1080,84);x.fillStyle='#fff';x.font='32px Bungee,Impact';x.fillText('Roleta Dos Personagens',60,y+24);
+ const f=document.createElement('canvas');f.width=1080;f.height=y+84;f.getContext('2d').drawImage(k,0,0);
+ const blob=await new Promise(q=>f.toBlob(q,'image/png')),fn='personagem.png';
+ if(window.claude?.use){dl=dl||await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:fn,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}
+ m.textContent='Imagem pronta.'}catch(e){m.textContent='A imagem não foi baixada. Tente de novo ou tire um print da ficha.'}}
+
+// ---------- SANDBOX ----------
+const oh=(a,v)=>a.map(x=>`<option value="${esc(x)}"${x==v?' selected':''}>${esc(x)}</option>`).join('');
+const SK=['esp','ida','ree','tit','frc','vel','arm'],SNM={esp:'Espécie',ida:'Idade',ree:'Reencarnação',tit:'Título',frc:'Força',vel:'Velocidade',arm:'Arma',pod:'Poderes'};
+function sand(){const r=S.r,row=k=>{const o=opts(k),v=r[k];return`<div class="ln"><label for="s-${k}">${SNM[k]}<select id="s-${k}" data-k="${k}"><option value="">${k=='arm'?'Nenhuma':'Escolher'}</option>${oh(v&&!o.includes(v)?[v,...o]:o,v)}</select></label><button data-g="${k}">Girar</button></div>`};
+ $('sbx').innerHTML=`<label for="s-name">Nome<input id="s-name" maxlength="30" autocomplete="off" value="${esc(S.name)}"></label>${SK.map(row).join('')}<div class="ln"><label for="s-pod">Poderes (${r.pods.length})<select id="s-pod"><option value="">Adicionar poder</option>${oh(avail())}</select></label><button data-g="pod">Girar</button></div>${r.pods.length?`<div class="pw">${r.pods.map((p,i)=>`<button data-p="${i}" aria-label="Tirar ${esc(p)}">${esc(p)} ×</button>`).join('')}</div>`:''}<label for="s-luck">Sorte nas roletas<select id="s-luck">${Object.keys(LK).sort((a,b)=>a-b).map(x=>`<option value="${x}"${x==S.luck?' selected':''}>${LK[x]}</option>`).join('')}</select></label><button id="s-rnd">Sortear o que falta</button><button id="s-ok" class="big">Ver ficha</button><p id="s-m" role="status"></p>`}
+$('sbx').oninput=e=>{if(e.target.id=='s-name'){S.name=e.target.value;draft()}};
+$('sbx').onchange=e=>{const t=e.target;if(t.dataset.k){if(t.value)S.r[t.dataset.k]=t.value;else delete S.r[t.dataset.k]}else if(t.id=='s-pod'&&t.value){S.r.pods.push(t.value);sand();$('s-pod').focus()}else if(t.id=='s-luck')S.luck=+t.value;draft()};
+const rnd=k=>{const a=W[k][1](),w=a.map(v=>wt(k,v));let x=Math.random()*w.reduce((p,q)=>p+q,0),i=0;while(i<a.length-1&&(x-=w[i])>0)i++;return a[i]};
+$('sbx').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=S.r;
+ if(b.dataset.g){if(!W[b.dataset.g][1]().length)return;wake();S.one=b.dataset.g;go('spin');start()}
+ else if(b.dataset.p){r.pods.splice(+b.dataset.p,1);sand();draft()}
+ else if(b.id=='s-rnd'){for(const k of SK)if(!r[k]&&(k!='arm'||rnd('temA')=='Sim'))r[k]=rnd(k);if(!r.pods.length&&rnd('temP')=='Sim')for(let n=+rnd('qtd');n--&&avail().length;)r.pods.push(rnd('pod'));if(!S.name.trim())S.name='Sem Nome';sand();draft()}
+ else if(b.id=='s-ok'){const f=SK.filter(k=>k!='arm'&&!r[k]).map(k=>SNM[k].toLowerCase());if(!S.name.trim())f.unshift('nome');if(f.length){$('s-m').textContent='Falta escolher: '+f.join(', ')+'.';return}
+  S.name=S.name.trim();r.temP=r.pods.length?'Sim':'Não';r.qtd=String(r.pods.length);r.temA=r.arm?'Sim':'Não';S.id=null;go('sheet')}};
+$('opk').innerHTML=Object.keys(BASE).map(k=>`<option value="${k}">${SNM[k]}</option>`).join('');
+function ops(){const k=$('opk').value,off=OPT.off[k]||[],all=[...BASE[k],...(OPT.add[k]||[])],fix=k=='frc'||k=='vel';$('opf').hidden=fix;$('opa').checked=OPT.all;
+ $('ops').innerHTML=all.map((x,i)=>`<label class="ck" for="op${i}"><input type="checkbox" id="op${i}" value="${esc(x)}"${off.includes(x)?'':' checked'}><span>${esc(x)}</span></label>`).join('')}
+const opm=t=>$('opm').textContent=t;
+$('opk').onchange=()=>{ops();opm('Desmarque o que você não quer que caia.')};
+$('ops').onchange=e=>{const k=$('opk').value,v=e.target.value,o=(OPT.off[k]||[]).filter(x=>x!=v);if(!e.target.checked){o.push(v);if(BASE[k].length+(OPT.add[k]||[]).length-o.length<2){e.target.checked=true;opm('A roleta precisa de pelo menos 2 opções.');return}}OPT.off[k]=o;wr('-opcoes',OPT);sand()};
+$('opf').onsubmit=e=>{e.preventDefault();const k=$('opk').value,v=$('opn').value.trim(),a=OPT.add[k]=OPT.add[k]||[];if(!v)return;if([...BASE[k],...a].some(x=>x.toLowerCase()==v.toLowerCase())){opm('Essa opção já existe.');return}a.push(v);wr('-opcoes',OPT);$('opn').value='';ops();sand();$('ops').scrollTop=1e6;opm(`“${v}” entrou na roleta.`)};
+$('opa').onchange=e=>{OPT.all=e.target.checked;wr('-opcoes',OPT)};
+$('opr').onclick=()=>{const k=$('opk').value;delete OPT.off[k];delete OPT.add[k];wr('-opcoes',OPT);ops();sand();opm('Roleta restaurada.')};
+
+// ---------- LIVE: REGRAS ----------
+// t: gatilho (g presente, m moedas, s seguir, c compartilhar, l curtidas, w comentário); a: ação (nome, todos, azar)
+const R0=(t,v,q,x)=>({t,v,q,a:'nome',luck:1,pods:0,gP:false,gA:false,ff:false,...x});
+let L={src:'tf',user:'',key:'',spd:'1300',sec:'8',max:3,save:false,rules:[R0('g','Rosa',1),R0('g','Finger Heart',1,{luck:2}),R0('g','Rosquinha',1,{luck:3,gA:true}),R0('m','',100,{luck:5,gP:true,pods:1}),R0('g','Galáxia',1,{luck:10,gP:true,gA:true,pods:3,ff:true})],...rd('-live',{})};
+const lk=()=>wr('-live',L);
+const AL=[['rosa','rose'],['rosquinha','doughnut','donut'],['galaxia','galaxy'],['leao','lion'],['universo','universo tiktok','universo do tiktok','tiktok universe','universe'],['finger heart','coracao com os dedos','coracao com dedos','coracao de dedos','coracao de dedo'],['hand hearts','coracao com as maos','coracao de maos'],['oculos de sol','sunglasses'],['bone','cap'],['sorvete','ice cream cone'],['foguete','rocket'],['confete','confetti'],['baleia mergulhando','whale diving'],['eu te amo','i love you']];
+const nz=s=>{s=String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const a=AL.find(x=>x.includes(s));return a?a[0]:s};
+$('gfs').innerHTML=['Rosa','Finger Heart','Perfume','Rosquinha','Boné','Confete','Óculos de Sol','Hand Hearts','Galáxia','Foguete','Leão','Universo'].map(x=>`<option value="${x}">`).join('');
+const TG={g:'Presente',m:'Presente de X moedas ou mais',s:'Seguir',c:'Compartilhar a live',l:'Curtidas',w:'Comentário'};
+const when=r=>r.t=='g'?`${r.q} ${r.v||'presente'}`:r.t=='m'?`${r.q} moedas ou mais`:r.t=='l'?`${r.q} curtidas`:r.t=='w'?`Comentar “${r.v}”`:TG[r.t];
+const what=r=>r.a=='azar'?'azar para o próximo da fila':r.a=='todos'?`${LK[Math.max(2,r.luck)].toLowerCase()} para todos por 2 minutos`:['nome na roleta',r.luck!=1&&LK[r.luck].toLowerCase(),r.gP&&'poderes garantidos',r.pods&&`mais ${r.pods} ${r.pods>1?'poderes':'poder'}`,r.gA&&'arma garantida',r.ff&&'fura a fila'].filter(Boolean).join(', ');
+const sel=(id,f,o,v)=>`<select id="${id}" data-f="${f}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select>`;
+function rules(){$('rls').innerHTML=L.rules.map((r,i)=>{const d=k=>`r${i}-${k}`,ck=(k,t)=>`<label class="ck" for="${d(k)}"><input type="checkbox" id="${d(k)}" data-f="${k}"${r[k]?' checked':''}>${t}</label>`;
+ return`<div class="rule" data-i="${i}"><b>${esc(when(r))}: ${esc(what(r))}</b><div class="g2"><label for="${d('t')}">Quando<br>${sel(d('t'),'t',Object.entries(TG),r.t)}</label>${r.t=='g'||r.t=='w'?`<label for="${d('v')}">${r.t=='g'?'Nome do presente':'Palavra'}<input id="${d('v')}" data-f="v" maxlength="40" value="${esc(r.v)}"${r.t=='g'?' list="gfs"':''} autocomplete="off"></label>`:''}${'gml'.includes(r.t)?`<label for="${d('q')}">${r.t=='m'?'Moedas':'Quantidade'}<input id="${d('q')}" data-f="q" type="number" min="1" inputmode="numeric" value="${+r.q}"></label>`:''}</div>
+ <div class="g2"><label for="${d('a')}">O que faz${sel(d('a'),'a',[['nome','Nome na roleta'],['todos','Sorte para todos (2 min)'],['azar','Azar no próximo da fila']],r.a)}</label>${r.a!='azar'?`<label for="${d('luck')}">Sorte${sel(d('luck'),'luck',Object.keys(LK).sort((a,b)=>a-b).filter(x=>r.a=='nome'||x>1).map(x=>[x,LK[x]]),r.luck)}</label>`:''}${r.a=='nome'?`<label for="${d('pods')}">Poderes extras${sel(d('pods'),'pods',[0,1,2,3,4,5].map(x=>[x,x||'Nenhum']),r.pods)}</label>`:''}</div>
+ ${r.a=='nome'?`<div class="g2">${ck('gP','Poderes garantidos')}${ck('gA','Arma garantida')}${ck('ff','Fura a fila')}</div>`:''}<div class="two"><button data-b="t">Testar</button><button data-b="x">Excluir</button></div></div>`}).join('')||'<p>Nenhuma regra. Adicione uma para os presentes funcionarem.</p>'}
+$('rls').onchange=e=>{const f=e.target.dataset.f;if(!f)return;const el=e.target,r=L.rules[el.closest('.rule').dataset.i];r[f]=el.type=='checkbox'?el.checked:f=='q'?Math.max(1,Math.floor(+el.value)||1):f=='luck'||f=='pods'?+el.value:el.value.trim();if(f=='a'&&r.a=='todos'&&r.luck<2)r.luck=2;if(f=='t'&&r.t=='m'&&r.q<2)r.q=100;if(f=='t'&&r.t=='l'&&r.q<2)r.q=100;if(f=='t'&&r.t=='w')r.v='!roleta';if(f=='t'&&r.t=='g'){r.v='Rosa';r.q=1}lk();rules();$(el.id)?.focus({preventScroll:true})};
+let tn=0;
+$('rls').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.closest('.rule').dataset.i,r=L.rules[i];if(b.dataset.b=='x'){L.rules.splice(i,1);lk();rules()}else{const u='Teste '+ ++tn;apply(r,u,1,when(r)+' (teste)')}};
+$('radd').onclick=()=>{L.rules.push(R0('g','Rosa',1));lk();rules();$(`r${L.rules.length-1}-v`).focus()};
+
+// ---------- LIVE: FILA ----------
+let Q=[],paused=false,all2={m:1,t:0},curse=false,top5=[],logs=[],cnt={},once=new Set(),seen=[];
+const boost=()=>Date.now()<all2.t?all2.m:1;
+function apply(r,name,times,why){name=String(name||'Alguém').slice(0,30);
+ if(r.a=='todos'){all2={m:Math.max(2,r.luck),t:Date.now()+120000};setTimeout(show,120500)}
+ else if(r.a=='azar'){if(Q[0])Q[0].luck=.2;else curse=true}
+ else for(let i=0;i<Math.min(times,Math.max(1,+L.max||1));i++){if(Q.length>=300)break;const e={name,luck:r.luck,pods:r.pods,gP:r.gP||r.pods>0,gA:r.gA};if(curse){e.luck=.2;curse=false}r.ff?Q.unshift(e):Q.push(e)}
+ log(`${name}: ${why}. Ganhou ${what(r)}`);show();tick()}
+function log(t,gift){logs.unshift({t,gift});logs.length=Math.min(logs.length,12);$('log').innerHTML=logs.map(l=>`<li><span>${esc(l.t)}</span>${l.gift?`<button data-gift="${esc(l.gift)}">Criar regra</button>`:''}</li>`).join('')}
+$('log').onclick=e=>{const g=e.target.dataset.gift;if(!g)return;L.rules.push(R0('g',g,1));lk();rules();$(`r${L.rules.length-1}-luck`).focus();$(`r${L.rules.length-1}-t`).closest('.rule').scrollIntoView({block:'center'})};
+function onGift(u,name,gift,n,coins){const m=L.rules.filter(r=>r.t=='g'&&r.v&&nz(r.v)==nz(gift)).sort((a,b)=>b.q-a.q);
+ if(m.length){const key=u+'|'+nz(gift),tot=(cnt[key]||0)+n,r=m.find(x=>x.q<=tot);if(!r){cnt[key]=tot;log(`${name} mandou ${n} ${gift} (${tot} de ${m[m.length-1].q})`);return}cnt[key]=tot%r.q;return apply(r,name,Math.floor(tot/r.q),`${n} ${gift}`)}
+ const c=coins*n,r=L.rules.filter(r=>r.t=='m'&&r.q<=c).sort((a,b)=>b.q-a.q)[0];if(r)return apply(r,name,1,`${n} ${gift}, ${c} moedas`);
+ log(`${name} mandou ${n} ${gift}, sem regra`,gift)}
+function onOther(t,u,name,x){for(const r of L.rules)if(r.t==t){
+ if(t=='l'){const k=u+'|l'+r.q,tot=(cnt[k]||0)+x;cnt[k]=tot%r.q;if(tot>=r.q)apply(r,name,Math.floor(tot/r.q),r.q+' curtidas')}
+ else if(t=='w'){const k=u+'|w'+r.v;if(r.v&&nz(x).split(/\s+/).includes(nz(r.v))&&Date.now()-(cnt[k]||0)>60000){cnt[k]=Date.now();apply(r,name,1,'comentou '+r.v)}}
+ else if(!once.has(t+u)){once.add(t+u);apply(r,name,1,t=='s'?'seguiu':'compartilhou')}}}
+// aceita o formato do TikFinity ({event,data}) e o do Euler Stream ({messages:[{type,data}]})
+function ingest(m){if(!m)return;if(Array.isArray(m.messages))return m.messages.forEach(ingest);
+ const t=String(m.event||m.type||'').toLowerCase(),d=m.data;if(!d||typeof d!='object')return;
+ const id=d.msgId||d.common?.msgId;if(id){const k=t+id;if(seen.includes(k))return;seen.push(k);if(seen.length>400)seen.splice(0,200)}
+ const u=d.user||d,name=u.nickname||u.uniqueId||u.displayId;if(!name)return;const uid=String(u.uniqueId||u.displayId||u.userId||u.id||name);
+ if(t=='gift'||t=='webcastgiftmessage'){const g=d.giftDetails||d.gift||{},x=d.extendedGiftInfo||{},ty=d.giftType??g.giftType??g.gift_type??g.type;if(ty==1&&!+(d.repeatEnd??g.repeat_end??1))return;
+  const n=Math.max(1,+(d.repeatCount??g.repeat_count)||1);onGift(uid,name,d.giftName||g.giftName||g.name||x.name||'Presente '+(d.giftId||''),n,+(d.diamondCount??g.diamondCount??x.diamond_count)||0)}
+ else if(t=='like'||t=='webcastlikemessage')onOther('l',uid,name,+(d.likeCount??d.count)||1);
+ else if(t=='chat'||t=='webcastchatmessage')onOther('w',uid,name,d.comment||d.content||'');
+ else if(t=='follow'||t=='share')onOther(t=='follow'?'s':'c',uid,name);
+ else if(t=='webcastsocialmessage'){const k=String(d.displayType||d.common?.displayText?.key||d.common?.displayText?.displayType||'').toLowerCase(),a=String(d.action);if(k.includes('follow')||a=='1')onOther('s',uid,name);else if(k.includes('share')||a=='3')onOther('c',uid,name)}}
+function show(){const n=Q.length,b=boost();$('lqt').textContent=n?`${n} na fila: ${Q.slice(0,8).map(e=>e.name).join(', ')}${n>8?'…':''}`:'A fila está vazia.';
+ $('fila').hidden=!(n&&S.mode=='l'&&(S.view=='spin'||S.view=='wait'));$('fila').lastChild.innerHTML=Q.slice(0,6).map(e=>`<li>${esc(e.name)}${e.luck!=1?` (${LK[e.luck].toLowerCase()})`:''}</li>`).join('');
+ $('wst').textContent=paused?'Pausado.':b>1?`${LK[b]} para todos agora!`:n?'Já vai girar…':'Esperando o próximo presente…';
+ $('wru').innerHTML=L.rules.map(r=>`<li><b>${esc(when(r))}</b>: ${esc(what(r))}</li>`).join('');
+ $('wtp').hidden=!top5.length;$('wtp').lastChild.innerHTML=top5.map(x=>`<li>${esc(x.name)}, ${esc(x.frc)}</li>`).join('');$('pau').textContent=paused?'Continuar':'Pausar'}
+function tick(){if(S.view!='wait'||paused||!Q.length)return;const e=Q.shift();S.live=e;S.name=e.name;S.id=null;S.one=null;S.r={pods:[]};if(e.gP)S.r.temP='Sim';if(e.gA)S.r.temA='Sim';S.luck=e.luck<1?e.luck:Math.max(e.luck,boost());go('spin');tm=setTimeout(start,1000)}
+$('pau').onclick=()=>{wake();paused=!paused;show();tick()};$('pnl').onclick=()=>go('live');
+$('lpl').onclick=()=>{wake();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}paused=false;S.mode='l';go('wait')};
+$('mqf').onsubmit=e=>{e.preventDefault();const n=$('mqn').value.trim();if(!n)return;apply(R0('g','',1),n,1,'colocado na mão');$('mqn').value=''};
+$('lqc').onclick=()=>{Q=[];show()};
+
+// ---------- LIVE: CONEXÃO ----------
+const inside=!!window.claude?.use;let ws=null,want=false,tries=0,rt=0;
+const stat=t=>$('lst').textContent=t;
+const CL={4005:'A live terminou.',4400:'Usuário inválido. Confira o seu @.',4401:'Chave de API inválida.',4403:'Essa chave não tem permissão para esta conexão.',4404:'Você não está ao vivo agora. Comece a live e conecte de novo.',4429:'Muitas conexões abertas com essa chave. Feche as outras abas.'};
+function off(t){want=false;clearTimeout(rt);const w=ws;ws=null;try{w&&w.close()}catch(e){}stat(t||'Desconectado');$('lgo').textContent='Conectar'}
+function on(){clearTimeout(rt);let url='ws://localhost:21213/';if(L.src=='eu'){const u=L.user.replace(/^.*@/,'').replace(/\/.*$/,'').trim();if(!u||!L.key){off('Preencha o seu @ e a chave de API.');return}url='wss://ws.eulerstream.com?'+new URLSearchParams({uniqueId:u,apiKey:L.key,'features.schemaVersion':'v2'})}
+ want=true;$('lgo').textContent='Desconectar';stat('Conectando…');let w,open=false,got=false;try{w=ws=new WebSocket(url)}catch(e){off('Este navegador bloqueou a conexão. Tente no Chrome ou no Edge.');return}
+ w.onopen=()=>{if(ws!=w)return;open=true;stat('Conectado. Esperando o primeiro evento da live…')};
+ w.onmessage=e=>{if(ws!=w)return;let m;try{m=JSON.parse(e.data)}catch(x){return}tries=0;if(!got){got=true;stat('Conectado e recebendo eventos')}try{ingest(m)}catch(x){console.warn(x)}};
+ w.onclose=e=>{if(ws!=w||!want)return;if(CL[e.code])return off(CL[e.code]);if(!open&&tries>=4)return off(L.src=='tf'?'Não achei o TikFinity. Abra o app para computador, conecte na sua live e tente de novo.':'Não consegui conectar no Euler Stream. Confira a internet e a chave.');
+  const s=Math.min(30,2**++tries);stat(`${open?'A conexão caiu':L.src=='tf'?'TikFinity não encontrado':'Sem resposta'}. Tentando de novo em ${s} s…`);rt=setTimeout(on,s*1000)}}
+$('lgo').onclick=()=>{if(want)off();else{tries=0;on()}};
+function live(){$('lno').hidden=!inside;$('lcn').hidden=inside;$('lcn').style.display=inside?'none':'grid';$('lst').hidden=inside;$('lsrc').value=L.src;$('lusr').value=L.user;$('lkey').value=L.key;$('lha').hidden=L.src!='tf';$('lhb').hidden=L.src!='eu';$('lspd').value=L.spd;$('lsec').value=L.sec;$('lmax').value=L.max;$('lsav').checked=L.save;rules();show()}
+for(const[i,f]of[['lsrc','src'],['lusr','user'],['lkey','key'],['lspd','spd'],['lsec','sec'],['lmax','max'],['lsav','save']])$(i).addEventListener('change',e=>{L[f]=f=='save'?e.target.checked:f=='max'?Math.min(50,Math.max(1,Math.floor(+e.target.value)||1)):e.target.value.trim();lk();if(f=='src'){off();live()}});
+
+// ---------- TELAS ----------
+let prev='start';
+function go(v){clearTimeout(tm);if(spin){spin=null;won=-1}
+ const from=S.view;if(from=='spin'&&S.mode=='l'&&S.live&&v!='sheet'){Q.unshift(S.live);S.live=null}
+ if(v=='list'&&from!='list')prev=from=='spin'?(S.mode=='l'?'live':S.one?'sand':'spin'):from;S.view=v;
+ if(v=='live'||v=='wait')S.mode='l';
+ for(const i of['sheet','list','sand','live'])$(i).hidden=v!=i;
+ $('game').hidden=!['start','spin','wait'].includes(v);$('st').hidden=v!='start';$('sp').hidden=v!='spin';$('wt').hidden=v!='wait';$('home').hidden=v=='start';
+ if(v=='start'){S.r={pods:[]};S.id=null;S.mode='n';S.luck=1;S.one=null;S.live=null}
+ if(v=='start'||v=='wait'){zoom=1;build('esp')}
+ if(v=='sand'){S.mode='s';S.one=null;S.live=null;sand();ops()}
+ if(v=='spin'){const k=S.one||next(S.r);if(k){zoom=1;build(k);$('ttl').textContent=title(k)}$('out').className='';$('out').firstChild.textContent=S.name||'Sem nome';$('out').lastChild.textContent=S.mode=='l'?'É a sua vez!':k?'Toque em Girar':'Todas as roletas foram giradas';panel();
+  $('who').innerHTML=esc(S.name)+(S.luck!=1?`<i>${LK[S.luck]}</i>`:'');$('auto').parentNode.hidden=S.mode=='l'||!!S.one}
+ if(v=='sheet'){sheet();const l=S.mode=='l';$('new').textContent=l?'Próximo da fila':'Criar outro';$('edt').hidden=l;
+  if(l&&S.live){S.live=null;const x={name:S.name,frc:S.r.frc,n:F.indexOf(S.r.frc)*100+BASE.vel.indexOf(S.r.vel)};top5=[...top5,x].sort((a,b)=>b.n-a.n).slice(0,5);if(L.save)save();tm=setTimeout(()=>go('wait'),L.sec*1000)}}
+ if(v=='list')list();if(v=='live')live();count();draft();show();scrollTo(0,0);if(v=='wait')tm=setTimeout(tick,600)}
+$('st').onsubmit=e=>{e.preventDefault();const n=$('name').value.trim();if(!n){$('name').placeholder='Escreva um nome primeiro';$('name').focus();return}wake();$('name').blur();S.name=n;S.r={pods:[]};go('spin')};
+$('mSand').onclick=()=>{S.name=$('name').value.trim();S.r={pods:[]};go('sand')};$('mLive').onclick=()=>go('live');
+$('home').onclick=()=>go('start');
+const press=()=>{wake();if(S.view!='spin')return;if(spin)spin.t0=-1e9;else if(S.mode=='l'&&won<0){clearTimeout(tm);start()}else advance()};
+$('go').onclick=press;cv.onclick=()=>S.view=='spin'?press():S.view=='start'&&$('name').focus();
+$('auto').onchange=e=>{S.auto=e.target.checked;if(!S.auto)clearTimeout(tm);else if(!spin&&S.view=='spin'){wake();advance()}};
+$('snd').onclick=()=>{sound=!sound;$('wav').setAttribute('d',sound?'M18 8q3 4 0 8':'M18 9l5 6M23 9l-5 6');$('snd').setAttribute('aria-pressed',sound)};
+$('nav').onclick=()=>go(S.view=='list'?(prev=='sheet'&&next(S.r)?'start':prev=='spin'&&!S.name?'start':prev):'list');
+$('edt').onclick=()=>{S.id=null;S.luck=1;go('sand')};
+$('save').onclick=()=>{if(S.mode=='l'){clearTimeout(tm);tm=setTimeout(()=>go('wait'),L.sec*1000)}save()};$('png').onclick=()=>{if(S.mode=='l')clearTimeout(tm);png()};
+$('new').onclick=()=>{if(S.mode=='l')return go('wait');if(S.mode=='s'){S.name='';S.r={pods:[]};return go('sand')}$('name').value='';go('start');$('name').focus()};
+$('back').onclick=()=>{$('name').value='';go('start');$('name').focus()};
+function boot(d){let s=d&&d.S;if(!s)s=rd('-atual',null);
+ if(s&&s.r&&s.r.pods){S={...S,...s,auto:false};if(s.view=='sheet'&&next(S.r))S.view='start';if(S.mode=='l'){S.view=s.view=='start'?'start':'live';S.r={pods:[]};S.live=null}if(S.view=='spin'&&S.one)S.view='sand'}
+ const v=S.view;S.view='';$('name').value=(d&&d.n)||'';go(v=='list'?'start':v||'start');document.fonts.ready.then(()=>{if(!spin&&cur&&items.length){const w=won;build(cur);won=w;draw()}});cloud()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,n:$('name').value}));hot?.ready?hot.ready(boot):boot(hot?.data);
+(function idle(){if((S.view=='start'||S.view=='wait')&&!calm){rot-=.0025;draw()}requestAnimationFrame(idle)})();
+}
+</script><script>if('serviceWorker'in navigator&&location.protocol!='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
